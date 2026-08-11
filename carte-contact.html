@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Carte de contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   ZONE À CONFIGURER — modifie les valeurs ci-dessous une fois
+   pour personnaliser toute la carte (couleurs, textes, liens).
+   ============================================================ */
+
+:root{
+  --bg-deep:#0a141f;
+  --bg-panel:#101d2c;
+  --line:#1f3247;
+  --slate:#22374d;
+  --steel:#6f8598;
+  --ice:#a9c2d6;
+  --text:#eef3f8;
+  --accent:#3d8bff;
+  --accent-soft:rgba(61,139,255,.14);
+  --radius:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+
+body{
+  background:
+    radial-gradient(600px 400px at 50% -10%, rgba(61,139,255,.10), transparent 60%),
+    var(--bg-deep);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 18px;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* Trame de fond façon plan technique — discrète, ancre le thème "data" */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:44px 44px;
+  opacity:.18;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 30%, black 0%, transparent 75%);
+  pointer-events:none;
+}
+
+.card{
+  position:relative;
+  width:100%;
+  max-width:400px;
+  background:linear-gradient(180deg, var(--bg-panel), #0d1826);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:38px 26px 28px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+}
+
+/* ---------- Bloc identité + anneaux NFC (signature) ---------- */
+.identity{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding-bottom:26px;
+  border-bottom:1px solid var(--line);
+}
+
+.nfc-wrap{
+  position:relative;
+  width:112px;
+  height:112px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
+}
+
+.ring{
+  position:absolute;
+  border-radius:50%;
+  border:1.5px solid var(--accent);
+  opacity:0;
+  animation:pulse 3.6s ease-out infinite;
+}
+.ring.r1{width:112px;height:112px;animation-delay:0s;}
+.ring.r2{width:112px;height:112px;animation-delay:1.2s;}
+.ring.r3{width:112px;height:112px;animation-delay:2.4s;}
+
+@keyframes pulse{
+  0%{transform:scale(.55);opacity:.55;}
+  100%{transform:scale(1.35);opacity:0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .ring{animation:none;opacity:.25;}
+}
+
+.avatar{
+  position:relative;
+  z-index:2;
+  width:78px;height:78px;
+  border-radius:50%;
+  background:linear-gradient(155deg, var(--slate), #0e1c2c);
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:26px;font-weight:600;
+  color:var(--accent);
+  letter-spacing:.5px;
+}
+
+.name{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:23px;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+
+.role{
+  margin-top:6px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+.tagline{
+  margin-top:12px;
+  font-size:14px;
+  line-height:1.5;
+  color:var(--ice);
+  max-width:280px;
+}
+
+/* ---------- Actions de contact ---------- */
+.actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:22px 0 20px;
+}
+
+.btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:13px 16px;
+  border-radius:12px;
+  background:var(--bg-panel);
+  border:1px solid var(--line);
+  color:var(--text);
+  text-decoration:none;
+  font-size:14.5px;
+  font-weight:500;
+  transition:border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.btn:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px);}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+.btn .ico{
+  flex:none;
+  width:34px;height:34px;
+  border-radius:9px;
+  background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--accent);
+}
+.btn .lbl small{
+  display:block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--steel);
+  text-transform:uppercase;
+  margin-bottom:2px;
+}
+
+/* ---------- Réseaux ---------- */
+.socials{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  padding:4px 0 22px;
+}
+.social{
+  width:42px;height:42px;
+  border-radius:11px;
+  background:var(--bg-panel);
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ice);
+  text-decoration:none;
+  transition:border-color .15s ease, color .15s ease, transform .15s ease;
+}
+.social:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+/* ---------- Bouton principal : enregistrer le contact ---------- */
+.save-btn{
+  width:100%;
+  padding:15px 16px;
+  border:none;
+  border-radius:13px;
+  background:var(--accent);
+  color:#08111c;
+  font-family:'Inter',sans-serif;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.2px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  cursor:pointer;
+  transition:filter .15s ease, transform .15s ease;
+}
+.save-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.save-btn:active{transform:translateY(0);}
+.save-btn:focus-visible{outline:2px solid var(--text);outline-offset:3px;}
+
+.save-note{
+  text-align:center;
+  font-size:11.5px;
+  color:var(--steel);
+  margin-top:9px;
+}
+
+/* ---------- Pied ---------- */
+.footer{
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:var(--steel);
+}
+.footer .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);}
+
+svg{display:block;}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="identity">
+    <div class="nfc-wrap">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="avatar" id="avatarInitials">BG</div>
+    </div>
+    <div class="name" id="fullName">Baye Gallasse</div>
+    <div class="role" id="roleLabel">Aspiring Data Scientist &amp; Data engineer </div>
+    <p class="tagline" id="tagline">Etudiant en Statistique et Informatique Decisionnelle</p>
+  </div>
+
+  <div class="actions">
+    <a class="btn" id="callBtn" href="tel:+221000000000">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      <span class="lbl"><small>Téléphone</small>+221 77 724 03 67</span>
+    </a>
+
+    <a class="btn" id="emailBtn" href="mailto:contact@example.com">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+      </span>
+      <span class="lbl"><small>Email</small>fallilou01ndour@gmail.com</span>
+    </a>
+
+    <a class="btn" id="waBtn" href="https://wa.me/221000000000" target="_blank" rel="noopener">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.9 7.9 0 0 0-6.84 11.86L4 20l4.28-1.12a7.9 7.9 0 0 0 3.77.96h.003c4.36 0 7.9-3.53 7.9-7.9 0-2.11-.82-4.09-2.35-5.62zM12.05 18.4a6.57 6.57 0 0 1-3.35-.92l-.24-.14-2.5.66.67-2.44-.16-.25a6.58 6.58 0 1 1 5.58 3.09zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.15-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.1.2-.23.3-.35.1-.11.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.34h-.38c-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.66 0 .98.72 1.93.82 2.06.1.13 1.41 2.15 3.42 3.02.48.2.85.33 1.14.42.48.15.92.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.08-.18-.13-.38-.23z"/></svg>
+      </span>
+      <span class="lbl"><small>WhatsApp</small>Écrire un message</span>
+    </a>
+  </div>
+
+  <div class="socials">
+    <a class="social" id="linkedinLink" href="https://linkedin.com/in/username" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.24h4.5V23H.24V8.24zM8.24 8.24h4.32v2.01h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V23h-4.5v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.49V23h-4.5V8.24z"/></svg>
+    </a>
+    <a class="social" id="instaLink" href="https://instagram.com/username" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="social" id="siteLink" href="https://example.com" target="_blank" rel="noopener" aria-label="Site web">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+    </a>
+  </div>
+
+  <button class="save-btn" id="saveBtn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Enregistrer le contact
+  </button>
+  <p class="save-note">Ajoute directement ces coordonnées à tes contacts</p>
+
+  <div class="footer">
+    <span class="dot"></span> Dakar Sénégal 
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURATION — modifie uniquement les valeurs ci-dessous.
+   Le reste de la page se met à jour automatiquement.
+   ============================================================ */
+const CONFIG = {
+  initials:   "BG",
+  fullName:   "Baye Gallasse",
+  role:       "Aspiring Data Scientist & Data engineer & Responsable Informatique IRISQ",
+  tagline:    "Statistique et Informatique Decisionnel / Devellopement Data — Dakar, Sénégal.",
+  phone:      "+221777240367",      // format international, sans espaces
+  phoneDisplay: "+221 77 724 03 67",
+  email:      "fallilou01ndour@gmail.com",
+  whatsapp:   "221777240367",       // sans le +
+  linkedin:   "https://linkedin.com/in/cheikh-mouhamadou-fallilou-ndour-a6b3932a0",
+  instagram:  "https://instagram.com/",
+  website:    "https://example.com",
+  city:       "Dakar, Sénégal",
+  org:        "IRISQ"                    // ex: "Nom de ton entreprise" (optionnel)
+};
+
+function applyConfig(c){
+  document.getElementById('avatarInitials').textContent = c.initials;
+  document.getElementById('fullName').textContent = c.fullName;
+  document.getElementById('roleLabel').textContent = c.role;
+  document.getElementById('tagline').textContent = c.tagline;
+
+  document.getElementById('callBtn').href = 'tel:' + c.phone;
+  document.getElementById('callBtn').querySelector('.lbl').innerHTML = '<small>Téléphone</small>' + c.phoneDisplay;
+
+  document.getElementById('emailBtn').href = 'mailto:' + c.email;
+  document.getElementById('emailBtn').querySelector('.lbl').innerHTML = '<small>Email</small>' + c.email;
+
+  document.getElementById('waBtn').href = 'https://wa.me/' + c.whatsapp;
+
+  document.getElementById('linkedinLink').href = c.linkedin;
+  document.getElementById('instaLink').href = c.instagram;
+  document.getElementById('siteLink').href = c.website;
+
+  document.title = c.fullName + ' — Contact';
+}
+applyConfig(CONFIG);
+
+/* Génère et télécharge un fichier vCard (.vcf) à partir de CONFIG */
+function downloadVCard(c){
+  const lines = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:' + c.fullName.split(' ').reverse().join(';'),
+    'FN:' + c.fullName,
+    c.org ? 'ORG:' + c.org : '',
+    'TITLE:' + c.role,
+    'TEL;TYPE=CELL:' + c.phone,
+    'EMAIL:' + c.email,
+    'URL:' + c.website,
+    'ADR;TYPE=WORK:;;' + c.city + ';;;;',
+    'END:VCARD'
+  ].filter(Boolean).join('\r\n');
+
+  const blob = new Blob([lines], {type:'text/vcard'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = c.fullName.replace(/\s+/g,'_') + '.vcf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('saveBtn').addEventListener('click', () => downloadVCard(CONFIG));
+</script>
+
+</body>
+</html>
